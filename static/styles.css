@@ -1,0 +1,71 @@
+:root { color-scheme: light; --paper:#f6f3ec; --ink:#272b28; --muted:#737a70; --line:#dcded3; --accent:#34594b; --amber:#b6772d; --red:#ad4e40; font-family:system-ui,sans-serif; color:var(--ink); background:var(--paper); }
+* { box-sizing:border-box; }
+body { margin:0; }
+button, input { font:inherit; }
+button { cursor:pointer; }
+button:disabled { cursor:not-allowed; opacity:.45; }
+[hidden] { display:none !important; }
+.shell { width:min(100% - 48px, 1060px); min-height:100vh; margin:auto; display:flex; flex-direction:column; }
+.masthead { height:92px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; }
+.brand { font-family:Georgia,serif; font-size:20px; letter-spacing:.17em; font-weight:700; }
+.masthead-note { color:var(--muted); font-size:12px; }
+.screen { flex:1; }
+#start-screen { display:grid; grid-template-columns:1fr 1fr; gap:12%; padding:98px 0 90px; }
+.eyebrow, .small-label { font-size:10px; font-weight:700; letter-spacing:.16em; color:var(--accent); }
+h1,h2,.question,.opening-hint p { font-family:Georgia,serif; font-weight:400; }
+h1 { font-size:clamp(34px,4.4vw,55px); line-height:1.3; letter-spacing:-.035em; margin:25px 0; }
+h1 em { color:var(--accent); }
+.intro p,.complete-header p { color:var(--muted); line-height:1.7; font-size:15px; }
+.setup { padding-top:5px; }
+fieldset { border:0; padding:0; margin:0 0 31px; min-width:0; }
+legend { font-size:11px; color:#a4a99f; letter-spacing:.08em; margin-bottom:15px; }
+legend span { color:var(--ink); font-size:13px; letter-spacing:0; font-weight:600; margin-left:10px; }
+.segmented { display:flex; gap:8px; }
+.segmented label { flex:1; cursor:pointer; }
+.segmented input { position:absolute; opacity:0; }
+.segmented span { display:block; border:1px solid var(--line); border-radius:5px; padding:13px; text-align:center; font-size:13px; transition:.15s; }
+.segmented input:checked + span { background:#e4ebe4; border-color:var(--accent); color:var(--accent); font-weight:700; }
+.segmented input:focus-visible + span, button:focus-visible, #topic:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.compact { max-width:230px; }
+#topic { width:100%; background:transparent; border:0; border-bottom:1px solid #b9c1b5; border-radius:0; padding:11px 0; color:var(--ink); font-size:14px; }
+#topic::placeholder { color:#a0a79d; }
+#topics-wrap { margin-top:19px; }
+.small-label { color:#969d92; font-size:9px; }
+.chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+.chip,.pill,.revisit { border:1px solid var(--line); border-radius:30px; padding:6px 10px; background:transparent; font-size:11px; color:var(--accent); }
+.revisit { display:inline-block; margin-top:10px; }
+.primary { border:0; border-radius:5px; background:var(--accent); color:white; padding:16px 20px; font-size:13px; font-weight:600; width:100%; display:flex; justify-content:space-between; }
+.primary:hover { background:#26483b; }
+.session-header { display:flex; justify-content:space-between; align-items:flex-start; padding:50px 0 28px; border-bottom:1px solid var(--line); }
+.pill { text-transform:uppercase; font-size:9px; letter-spacing:.1em; background:#e7ece5; border:0; }
+h2 { font-size:26px; margin:18px 0 10px; }
+.stage { font-size:12px; color:var(--muted); margin:0; }
+.text-button { border:0; padding:5px 0; background:none; color:var(--muted); font-size:12px; }
+.text-button:hover { color:var(--accent); }
+.live-body { min-height:540px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center; padding:75px 0 45px; }
+.question-area,.opening-hint { max-width:700px; }
+.question { font-size:clamp(24px,3vw,35px); line-height:1.5; margin:20px 0 15px; }
+.opening-hint p { font-size:25px; line-height:1.6; color:#7e877b; }
+.recording-control { display:flex; align-items:center; flex-direction:column; margin-top:50px; }
+.timer { font-variant-numeric:tabular-nums; color:var(--muted); font-size:13px; min-height:25px; }
+.timer.amber { color:var(--amber); }.timer.red { color:var(--red); }
+.timer span { opacity:.65; }
+.record-button { width:86px; height:86px; border-radius:50%; border:1px solid #aebfb1; background:#e4ebe4; display:grid; place-items:center; touch-action:none; user-select:none; transition:transform .15s,box-shadow .15s; }
+.record-button:not(:disabled):hover { transform:scale(1.04); }
+.record-button.recording { background:#e9d2ca; border-color:var(--red); animation:pulse 1.5s infinite; }
+.record-icon { width:27px; height:27px; background:var(--accent); border-radius:50%; }
+.recording .record-icon { background:var(--red); border-radius:5px; }
+@keyframes pulse { 50% { box-shadow:0 0 0 16px rgba(173,78,64,.1); } }
+.status { font-size:12px; color:var(--muted); margin:21px 0 10px; min-height:18px; }
+.redo { margin-top:12px; text-decoration:underline; text-underline-offset:4px; }
+.complete-header { padding:65px 0 35px; }.complete-header h1 { margin:18px 0; }
+.idea-log { max-width:720px; border-top:1px solid var(--line); line-height:1.8; font-size:14px; }
+.idea-log h3 { font-family:Georgia,serif; font-size:19px; font-weight:400; margin:36px 0 12px; }
+.idea-log blockquote { border-left:2px solid #a9b9a9; padding-left:20px; margin:15px 0; color:#59675c; font-family:Georgia,serif; font-style:italic; }
+.saved-path { margin:40px 0; color:var(--muted); font-size:10px; letter-spacing:.1em; overflow-wrap:anywhere; }.saved-path span { letter-spacing:0; }
+.transcript { border-block:1px solid var(--line); padding:20px 0; font-size:13px; line-height:1.7; margin-bottom:32px; }.transcript summary { cursor:pointer; font-weight:600; }.transcript h4 { margin:25px 0 5px; }.transcript p { white-space:pre-wrap; overflow-wrap:anywhere; }
+#new-session { max-width:250px; margin-bottom:60px; }
+.error { color:var(--red); font-size:13px; margin:15px 0; }
+footer { border-top:1px solid var(--line); display:flex; justify-content:space-between; padding:23px 0; font-size:9px; font-weight:700; letter-spacing:.13em; color:#a2a99e; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+@media (max-width:700px) { .shell { width:calc(100% - 36px); }.masthead { height:70px; }.masthead-note { display:none; } #start-screen { display:block; padding:60px 0; }.intro { margin-bottom:50px; }.session-header { padding-top:35px; }.live-body { min-height:480px; padding-top:50px; }.opening-hint p { font-size:20px; } }

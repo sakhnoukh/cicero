@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>Cicero — Think out loud</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead"><span class="brand">CICERO</span><span class="masthead-note">A practice in clear thinking</span></header>
+
+    <section id="start-screen" class="screen">
+      <div class="intro"><span class="eyebrow">A SOCRATIC VOICE COACH</span><h1>Think out loud.<br><em>Find your point.</em></h1><p>Test your thinking through questions, not answers.</p></div>
+      <form id="start-form" class="setup">
+        <fieldset><legend>01 <span>Choose your practice</span></legend><div class="segmented">
+          <label><input type="radio" name="mode" value="argument" checked><span>Argument</span></label>
+          <label><input type="radio" name="mode" value="technical"><span>Technical</span></label>
+        </div></fieldset>
+        <fieldset><legend>02 <span>Name your topic</span></legend>
+          <label class="sr-only" for="topic">Topic</label><input id="topic" name="topic" type="text" maxlength="200" placeholder="What would you like to explore?" required>
+          <div id="topics-wrap" hidden><div class="small-label">REVISIT A TOPIC</div><div id="topics" class="chips"></div></div>
+          <span id="revisit-badge" class="revisit" hidden>↺ Revisit</span>
+        </fieldset>
+        <fieldset><legend>03 <span>Number of questions</span></legend><div class="segmented compact">
+          <label><input type="radio" name="turns" value="6"><span>6</span></label>
+          <label><input type="radio" name="turns" value="7" checked><span>7</span></label>
+          <label><input type="radio" name="turns" value="8"><span>8</span></label>
+        </div></fieldset>
+        <button class="primary" type="submit">Start session <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+
+    <section id="live-screen" class="screen" hidden>
+      <div class="session-header"><div><span id="mode-pill" class="pill"></span><h2 id="session-topic"></h2><p id="stage-label" class="stage"></p></div><button id="abandon" class="text-button">Abandon</button></div>
+      <div class="live-body">
+        <div id="question-area" class="question-area" hidden><div class="small-label">CICERO ASKS</div><p id="question" class="question"></p><button id="replay" class="text-button replay" disabled>↻ &nbsp; Replay audio</button></div>
+        <div id="opening-hint" class="opening-hint"><span class="eyebrow">THE OPENING TAKE</span><p>Begin wherever your thinking is.<br>Speak without notes.</p></div>
+        <div class="recording-control">
+          <div id="timer" class="timer">0:00 <span id="target"></span></div>
+          <button id="record" class="record-button" type="button" aria-label="Hold to record"><span class="record-icon"></span></button>
+          <p id="status" class="status" aria-live="polite">Hold spacebar while speaking</p>
+          <button id="redo" class="text-button redo" hidden>Redo opening take</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="complete-screen" class="screen" hidden>
+      <div class="complete-header"><span class="eyebrow">SESSION COMPLETE</span><h1>Ideas, <em>examined.</em></h1><p>Your idea log is saved locally.</p></div>
+      <article id="idea-log" class="idea-log"></article>
+      <p class="saved-path">SAVED TO <span id="saved-path"></span></p>
+      <details class="transcript"><summary>View full session transcript</summary><div id="transcript"></div></details>
+      <button id="new-session" class="primary">New session <span aria-hidden="true">↗</span></button>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <footer>AN EXERCISE IN CLARITY <span>TAKE YOUR TIME.</span></footer>
+  </main>
+</body>
+</html>
